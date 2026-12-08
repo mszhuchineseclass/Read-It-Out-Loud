@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Read It Out Loud · L9 D2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&family=Noto+Sans+SC:wght@700;900&display=swap">
+<style>
+:root{--bg:#fdf4e3;--surface:#fffdf8;--ink:#1d2a24;--muted:#6b6457;--line:#e3d8c3;--red:#c0392b;--gold:#e0a100;--blue:#1f4fa3;--brown:#8a4b0f;--green:#1f8a55;
+  --display:"Sora","Avenir Next",system-ui,sans-serif;--body:"Nunito Sans",system-ui,sans-serif;--han:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17191b;--surface:#212528;--ink:#f1efe8;--muted:#aaa392;--line:#3a3f42;--blue:#8fb8ff;--brown:#f0a35a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17191b;--surface:#212528;--ink:#f1efe8;--muted:#aaa392;--line:#3a3f42;--blue:#8fb8ff;--brown:#f0a35a;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 var(--body);display:flex;flex-direction:column;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:4px solid #2b6cb0;outline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px clamp(16px,3vw,32px)}
+.top b{font-size:15px}.top .t{font:800 18px var(--display)}.top .t .han{font-family:var(--han);color:var(--red)}
+main{flex:1;display:grid;place-items:center;padding:0 clamp(16px,3vw,32px) 24px}
+/* start */
+.start{width:min(900px,100%);display:grid;gap:20px;justify-items:center;text-align:center}
+.start h1{margin:0;font:800 clamp(40px,7vw,80px)/1.05 var(--display);letter-spacing:-.02em}
+.start h1 .han{font-family:var(--han);color:var(--red);display:block;font-size:.8em;margin-bottom:6px}
+.start p{margin:0;color:var(--muted);font-size:clamp(18px,2.2vw,24px);max-width:760px}
+.times{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.times button{border:3px solid var(--line);background:var(--surface);border-radius:999px;padding:10px 22px;font-weight:800;font-size:20px}
+.times button[aria-pressed="true"]{border-color:var(--red);background:var(--red);color:#fff}
+.big{border:0;background:var(--red);color:#fff;border-radius:18px;padding:18px 42px;font:800 clamp(24px,3vw,32px) var(--display);box-shadow:0 6px 0 #8e2a20}
+.big:active{transform:translateY(3px);box-shadow:0 3px 0 #8e2a20}
+.best{font:800 clamp(20px,2.4vw,26px) var(--display);color:var(--gold)}
+.keys{font-size:15px;color:var(--muted)}
+.keys kbd{border:2px solid var(--line);border-bottom-width:4px;border-radius:8px;padding:1px 8px;font:800 14px var(--body);background:var(--surface)}
+/* play */
+.play{width:min(1100px,100%);display:grid;gap:clamp(10px,2vh,20px)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.timer{font:800 clamp(44px,7vw,84px)/1 var(--display);font-variant-numeric:tabular-nums}
+.timer.low{color:var(--red)}
+.score{font:800 clamp(26px,4vw,44px) var(--display);text-align:right}
+.score small{display:block;font:700 clamp(14px,1.6vw,18px) var(--body);color:var(--muted)}
+.tbar{height:12px;background:var(--line);border-radius:99px;overflow:hidden}.tbar i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .25s linear}
+.card:focus{outline:none}.card{background:var(--surface);border:6px solid var(--red);border-radius:34px;box-shadow:0 12px 0 var(--red);min-height:min(56vh,560px);display:grid;place-items:center;align-content:center;gap:clamp(6px,1.5vh,16px);padding:clamp(18px,3vw,40px);text-align:center;cursor:pointer;user-select:none}
+.zh{font:900 clamp(110px,20vw,260px)/1.05 var(--han);letter-spacing:.04em}
+.zh.long{font-size:clamp(84px,14vw,190px)}
+.ans{display:grid;gap:4px;min-height:clamp(110px,16vh,170px);align-content:center}
+.py{font:800 clamp(40px,6vw,76px)/1.1 var(--body);color:var(--blue)}
+.en{font:700 clamp(24px,3.4vw,42px)/1.25 var(--body);color:var(--brown)}
+.hintline{font:700 clamp(18px,2.2vw,24px) var(--body);color:var(--muted)}
+.ctrls{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.ctrls button{border:3px solid var(--line);background:var(--surface);border-radius:14px;padding:10px 20px;font-weight:800;font-size:18px}
+@media (prefers-reduced-motion:no-preference){.card.pop{animation:pop .35s cubic-bezier(.2,1.5,.4,1)}.ans.show{animation:fade .3s ease}}
+@keyframes pop{from{transform:scale(.92);opacity:.4}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* end */
+.end{width:min(900px,100%);display:grid;gap:18px;justify-items:center;text-align:center}
+.classes{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}.classes .clbl{font-weight:800;color:var(--muted);font-size:20px}.classes button{border:3px solid var(--line);background:var(--surface);border-radius:14px;padding:8px 18px;font-weight:800;font-size:20px}.classes button[aria-pressed="true"]{border-color:#1f4fa3;background:#1f4fa3;color:#fff}.classes .ren{border:0;background:none;text-decoration:underline;font-size:15px;color:var(--muted);padding:4px}.rank{display:grid;gap:6px;width:min(520px,100%)}.rank div{text-align:left;display:grid;grid-template-columns:2em 1fr auto;gap:10px;align-items:center;background:var(--surface);border:3px solid var(--line);border-radius:14px;padding:6px 14px;font:800 22px var(--display)}.rank div.me{border-color:#1f4fa3}.rank div i{font-style:normal;color:var(--gold)}.end .num{font:800 clamp(90px,16vh,200px)/1 var(--display);color:var(--red)}
+.end h2{margin:0;font:800 clamp(30px,4.5vw,52px)/1.15 var(--display)}
+.end .rec{font:800 clamp(24px,3vw,36px) var(--display);color:var(--gold)}
+.end .missed{font:700 clamp(22px,2.6vw,32px)/1.5 var(--han);margin:0}.end{gap:12px}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30}
+.confetti i{position:absolute;top:-20px;width:12px;height:20px;border-radius:3px;animation:fall 2.6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+.ghost{border:3px solid var(--line);background:var(--surface);border-radius:14px;padding:8px 18px;font-weight:800;font-size:18px}
+.vs{font:800 clamp(20px,2.4vw,28px) var(--display);margin:0}.vs .up{color:var(--green)}.vs .dn{color:var(--red)}
+.prog{width:min(1100px,100%);display:grid;gap:14px}
+.prog .ph{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.prog h2{margin:0;font:800 clamp(26px,3.4vw,38px) var(--display)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(480px,100%),1fr));gap:14px}
+.pc{background:var(--surface);border:3px solid var(--line);border-radius:20px;padding:14px 16px;display:grid;gap:6px}
+.pc.me{border-color:var(--blue)}
+.pc h3{margin:0;font:800 22px var(--display);display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.pc h3 .chg{font-size:20px}.chg.up{color:var(--green)}.chg.dn{color:var(--red)}.chg.eq{color:var(--muted)}
+.pc .facts{font-size:15px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}.pc .facts b{color:var(--ink)}
+.pc svg{width:100%;height:auto;display:block}
+.pc .ax{stroke:var(--line);stroke-width:1}.pc .ln{fill:none;stroke:var(--blue);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.pc .dt{fill:var(--blue)}.pc .bd{fill:var(--gold)}.pc text{font:700 12px var(--body);fill:var(--muted)}
+.pc .empty{color:var(--muted);font-size:16px;padding:18px 0}
+.pc .undo{justify-self:end;border:0;background:none;color:var(--muted);font-size:13px;text-decoration:underline;padding:2px}
+</style>
+</head>
+<body>
+<div class="top"><b>Ms. Zhu’s Mandarin Classroom · 祝老师</b><span class="t">Lesson 9 · Dialogue 2 <span class="han">换鞋</span></span></div>
+<main>
+  <section class="start" id="start">
+    <h1><span class="han">大声读！</span>Read It Out Loud!</h1>
+    <p>A word appears in Chinese. <b>The whole class reads it out loud.</b> How many words can we read before time runs out?</p>
+    <div class="classes" role="group" aria-label="Which class"><span class="clbl">Class:</span><button type="button" data-c="0" aria-pressed="true"></button><button type="button" data-c="1"></button><button type="button" data-c="2"></button><button type="button" data-c="3"></button><button type="button" class="ren" id="rename">Rename</button></div>
+    <p class="keys" style="font-size:20px;margin:0">⏱ <b>1 minute</b> each round</p>
+    <button type="button" class="big" id="go">Start ▶</button>
+    <p class="best" id="bestLine"></p>
+    <button type="button" class="ghost" id="progBtn">📈 Class progress</button>
+    <p class="keys"><kbd>Space</kbd> or click: show the answer, then next word · <kbd>S</kbd> say it · <kbd>←</kbd> back</p>
+  </section>
+
+  <section class="play" id="play" hidden>
+    <div class="bar"><div class="timer" id="timer">1:00</div><div class="score"><span id="score">0</span> <span id="wl">words</span><small id="lap">Round 1 of the list</small></div></div>
+    <div class="tbar"><i id="tfill" style="width:100%"></i></div>
+    <div class="card" id="card" role="button" tabindex="0" aria-label="Show the answer or go to the next word">
+      <div class="zh" id="zh" lang="zh"></div>
+      <div class="ans" id="ans"><div class="hintline" id="hint">Read it out loud!</div></div>
+    </div>
+    <div class="ctrls"><button type="button" id="back">← Back</button><button type="button" id="say">🔊 Say it</button><button type="button" id="stop">Stop</button></div>
+  </section>
+
+  <section class="end" id="end" hidden aria-live="polite">
+    <div class="num" id="endNum">0</div>
+    <h2 id="endMsg"></h2>
+    <p class="rec" id="endRec"></p>
+    <button type="button" class="big" id="again">Play again</button>
+    <p class="vs" id="endVs"></p>
+    <div id="endMissedBox"></div>
+  </section>
+
+  <section class="prog" id="prog" hidden>
+    <div class="ph"><h2>📈 Class progress · <span id="progT"></span></h2>
+      <button type="button" class="big" id="progBack" style="padding:10px 26px;font-size:22px">← Back</button></div>
+    <p class="keys" style="margin:0">Each dot is one full round. Gold dot = best. Rounds stopped early are not saved here.</p>
+    <div class="pgrid" id="pgrid"></div>
+  </section>
+</main>
+
+<script>
+var WORDS=[["双", "shuāng", "measure word for a pair"], ["鞋", "xié", "shoes"], ["换", "huàn", "to exchange; to change"], ["一样", "yíyàng", "the same; alike"], ["虽然", "suīrán", "although"], ["大小", "dàxiǎo", "size"], ["咖啡色", "kāfēisè", "brown; coffee-colored"], ["种", "zhǒng", "measure word for kinds, sorts, or types"], ["黑", "hēi", "black"], ["样子", "yàngzi", "style; appearance"], ["挺", "tǐng", "very; rather"], ["它", "tā", "it"], ["这儿", "zhèr", "here"], ["刷卡", "shuākǎ", "to pay by card"], ["收", "shōu", "to receive; to accept"], ["信用卡", "xìnyòngkǎ", "credit card"], ["不过", "búguò", "however; but"], ["再", "zài", "again"], ["付钱", "fùqián", "to pay money"]], KEY="readItFirst-l9d2";
+var $=function(id){ return document.getElementById(id); };
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||"{}")||{}; }catch(e){ return {}; } }
+function store(o){ try{ localStorage.setItem(KEY,JSON.stringify(o)); }catch(e){} }
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+var hasVoice="speechSynthesis" in window;
+function speak(t){ if(!hasVoice) return; try{ var u=new SpeechSynthesisUtterance(t); u.lang="zh-CN"; u.rate=.8; speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(e){} }
+
+var CLS=0, LIMIT=60, order=[], pos=0, shown=false, score=0, t0=0, tick=null, running=false, lapN=1;
+var D=load();
+function bestKey(c){ return "best"+LIMIT+"-c"+(c==null?CLS:c); }
+function cname(c){ return (D.names&&D.names[c])||("Period "+(c+1)); }
+function paintClasses(){ document.querySelectorAll(".classes button[data-c]").forEach(function(b){ var c=+b.dataset.c; b.textContent=cname(c); b.setAttribute("aria-pressed",String(c===CLS)); }); }
+function showBest(){ var b=D[bestKey()]; $("bestLine").textContent=b?(cname(CLS)+" best for "+(LIMIT/60)+" minute"+(LIMIT>60?"s":"")+": "+b+" words ★"):(cname(CLS)+": no record yet for "+(LIMIT/60)+" minute"+(LIMIT>60?"s":"")); }
+document.querySelectorAll(".classes button[data-c]").forEach(function(b){ b.onclick=function(){ CLS=+b.dataset.c; D.cls=CLS; store(D); paintClasses(); showBest(); }; });
+$("rename").onclick=function(){ var n=prompt("New name for "+cname(CLS)+" (for example: Period 3 or Chinese 2):", cname(CLS)); if(n&&n.trim()){ D.names=D.names||{}; D.names[CLS]=n.trim().slice(0,20); store(D); paintClasses(); showBest(); } };
+if(D.cls!=null) CLS=D.cls; paintClasses();
+showBest();
+
+function fmt(s){ s=Math.max(0,Math.ceil(s)); return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2); }
+function render(){ var w=WORDS[order[pos]], card=$("card");
+  $("zh").textContent=w[0]; $("zh").classList.toggle("long",w[0].length>=3);
+  $("ans").className="ans"+(shown?" show":""); $("ans").innerHTML=shown?'<div class="py">'+esc(w[1])+'</div><div class="en">'+esc(w[2])+'</div>':'<div class="hintline">Read it out loud!</div>';
+  $("score").textContent=score; $("wl").textContent=score===1?"word":"words"; $("lap").textContent="Round "+lapN+" of the list · word "+(pos+1)+" of "+order.length;
+  $("back").disabled=pos===0&&!shown; }
+function nextWord(){ pos++; shown=false; if(pos>=order.length){ order=shuffle(order); pos=0; lapN++; } var c=$("card"); c.classList.remove("pop"); void c.offsetWidth; c.classList.add("pop"); render(); }
+var counted={};
+function advance(){ if(!running) return; if(!shown){ shown=true; var k=lapN+':'+pos; if(!counted[k]){ counted[k]=1; score++; } render(); speak(WORDS[order[pos]][0]); } else nextWord(); }
+function start(){ document.querySelectorAll(".confetti").forEach(function(e){ e.remove(); }); order=shuffle(WORDS.map(function(_,i){ return i; })); pos=0; shown=false; score=0; lapN=1; running=true; counted={};
+  $("start").hidden=true; $("end").hidden=true; $("play").hidden=false; render(); t0=performance.now();
+  clearInterval(tick); tick=setInterval(function(){ var left=LIMIT-(performance.now()-t0)/1000; $("timer").textContent=fmt(left); $("timer").classList.toggle("low",left<=10); $("tfill").style.width=Math.max(0,left/LIMIT*100)+"%"; if(left<=0) finish(false); },200);
+  $("card").focus(); }
+function finish(early){ if(!running) return; var full=early!==true; running=false; clearInterval(tick); $("play").hidden=true; $("end").hidden=false;
+  var best=D[bestKey()]||0, rec=score>best; if(rec){ D[bestKey()]=score; store(D); }
+  $("endNum").textContent=score; $("endMsg").textContent=(score===1?"word":"words")+" read in "+(LIMIT/60)+" minute"+(LIMIT>60?"s":"")+"!";
+  $("endRec").textContent=cname(CLS)+": "+(rec?(best?"New class record! (old record: "+best+") 太棒了！":"First record set! 太棒了！"):("record is "+best+" words in "+(LIMIT/60)+" minute"+(LIMIT>60?"s":"")+" · read more words next time to beat it!"));
+  var rows=[0,1,2,3].map(function(c){ return {c:c,v:D[bestKey(c)]||0}; }).sort(function(a,b){ return b.v-a.v; });
+  $("endMissedBox").dataset.rank='<p class="keys">Class race · '+(LIMIT/60)+' min</p><div class="rank">'+rows.map(function(r,i){ return '<div'+(r.c===CLS?' class="me"':'')+'><i>'+(i+1)+'</i><span>'+esc(cname(r.c))+'</span><span>'+(r.v?r.v+' words':"–")+'</span></div>'; }).join("")+'</div>';
+  $("endMissedBox").innerHTML=$("endMissedBox").dataset.rank;
+  var prev=hist(CLS,LIMIT), vs="";
+  if(full){ D.hist=D.hist||[]; D.hist.push({c:CLS,t:LIMIT,s:score,d:today()}); store(D);
+    if(prev.length){ var p=prev[prev.length-1].s, d=score-p; vs="Last time ("+md(prev[prev.length-1].d)+"): "+p+" → today: "+score+" "+(d>0?'<span class="up">▲ +'+d+' better!</span>':d<0?'<span class="dn">▼ '+d+'</span>':'<span>same</span>'); }
+    else vs="First round saved for "+esc(cname(CLS))+" — this is your starting point."; }
+  else vs='<span style="color:var(--muted);font-size:.8em">Stopped early · not saved to class progress</span>';
+  $("endVs").innerHTML=vs;
+  if(rec) confetti(); }
+function confetti(){ if(matchMedia("(prefers-reduced-motion:reduce)").matches) return; var c=document.createElement("div"); c.className="confetti"; var cols=["#c0392b","#e0a100","#27ae60","#2e86de","#8e44ad"];
+  for(var i=0;i<80;i++){ var p=document.createElement("i"); p.style.left=Math.random()*100+"vw"; p.style.background=cols[i%5]; p.style.animationDelay=(Math.random()*.8)+"s"; p.style.animationDuration=(2+Math.random()*1.5)+"s"; c.appendChild(p); }
+  document.body.appendChild(c); setTimeout(function(){ c.remove(); },4500); }
+
+/* ---------- progress history ---------- */
+function today(){ var d=new Date(); return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2); }
+function md(s){ var p=s.split("-"); return (+p[1])+"/"+(+p[2]); }
+function hist(c,t){ return (D.hist||[]).filter(function(h){ return h.c===c&&h.t===t; }); }
+function chg(n){ return n>0?'<span class="chg up">▲ +'+n+'</span>':n<0?'<span class="chg dn">▼ '+n+'</span>':'<span class="chg eq">= 0</span>'; }
+function chart(H){ var W=460,Hh=150,L=30,R=10,T=12,B=26, n=H.length, mx=Math.max.apply(null,H.map(function(h){return h.s;}).concat([5]));
+  mx=Math.ceil((mx+1)/5)*5; var bi=0; H.forEach(function(h,i){ if(h.s>=H[bi].s) bi=i; });
+  var X=function(i){ return n===1?(L+W-R)/2:L+(W-L-R)*i/(n-1); }, Y=function(v){ return T+(Hh-T-B)*(1-v/mx); };
+  var g='<line class="ax" x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(0)+'" y2="'+Y(0)+'"/><line class="ax" x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(mx)+'" y2="'+Y(mx)+'" stroke-dasharray="3 4"/>';
+  g+='<text x="'+(L-6)+'" y="'+(Y(0)+4)+'" text-anchor="end">0</text><text x="'+(L-6)+'" y="'+(Y(mx)+4)+'" text-anchor="end">'+mx+'</text>';
+  g+='<polyline class="ln" points="'+H.map(function(h,i){ return X(i).toFixed(1)+","+Y(h.s).toFixed(1); }).join(" ")+'"/>';
+  var lastLab=-99; H.forEach(function(h,i){ g+='<circle class="'+(i===bi?"bd":"dt")+'" cx="'+X(i).toFixed(1)+'" cy="'+Y(h.s).toFixed(1)+'" r="'+(i===bi?6:4.5)+'"><title>'+md(h.d)+": "+h.s+' words</title></circle>';
+    if((i===0||i===n-1||H[i-1].d!==h.d)&&X(i)-lastLab>34){ g+='<text x="'+X(i).toFixed(1)+'" y="'+(Hh-6)+'" text-anchor="'+(n>1&&i===n-1?"end":i===0&&n>1?"start":"middle")+'">'+md(h.d)+'</text>'; lastLab=X(i); } });
+  g+='<text x="'+X(bi).toFixed(1)+'" y="'+(Y(H[bi].s)-10).toFixed(1)+'" text-anchor="middle" style="fill:var(--ink)">'+H[bi].s+'</text>';
+  return '<svg viewBox="0 0 '+W+' '+Hh+'" role="img" aria-label="Scores over time">'+g+'</svg>'; }
+var PT=60;
+function showProg(){ $("progT").textContent=(PT/60)+" minute"+(PT>60?"s":"");
+  $("pgrid").innerHTML=[0,1,2,3].map(function(c){ var H=hist(c,PT), h='<div class="pc'+(c===CLS?' me':'')+'"><h3><span>'+esc(cname(c))+'</span>';
+    if(!H.length) return h+'</h3><div class="empty">No full rounds yet.</div></div>';
+    var f=H[0].s, l=H[H.length-1].s, b=Math.max.apply(null,H.map(function(x){return x.s;}));
+    h+=(H.length>1?chg(l-f):"")+'</h3><div class="facts"><span>First <b>'+f+'</b> ('+md(H[0].d)+')</span><span>Latest <b>'+l+'</b> ('+md(H[H.length-1].d)+')</span><span>Best <b>'+b+'</b></span><span>Rounds <b>'+H.length+'</b></span></div>'+chart(H);
+    return h+'<button type="button" class="undo" data-u="'+c+'">Delete last round (mistake?)</button></div>'; }).join("");
+  document.querySelectorAll("#pgrid .undo").forEach(function(b){ b.onclick=function(){ var c=+b.dataset.u, H=hist(c,PT), last=H[H.length-1];
+    if(!confirm("Delete "+cname(c)+"'s last round ("+last.s+" words on "+md(last.d)+")?")) return;
+    D.hist.splice(D.hist.lastIndexOf(last),1); var mb=Math.max.apply(null,[0].concat(hist(c,PT).map(function(x){return x.s;})));
+    var k="best"+PT+"-c"+c; if((D[k]||0)===last.s){ if(mb) D[k]=mb; else delete D[k]; }
+    store(D); showProg(); }; }); }
+$("progBtn").onclick=function(){ PT=LIMIT; $("start").hidden=true; $("prog").hidden=false; showProg(); };
+$("progBack").onclick=function(){ $("prog").hidden=true; $("start").hidden=false; showBest(); };
+$("go").onclick=start; $("again").onclick=function(){ document.querySelectorAll(".confetti").forEach(function(e){ e.remove(); }); $("end").hidden=true; $("start").hidden=false; showBest(); };
+$("card").onclick=advance;
+$("say").onclick=function(e){ e.stopPropagation(); speak(WORDS[order[pos]][0]); };
+$("back").onclick=function(){ if(shown){ shown=false; } else if(pos>0){ pos--; shown=true; } render(); };
+$("stop").onclick=function(){ finish(true); };
+document.addEventListener("keydown",function(e){ if($("play").hidden) { if((e.key===" "||e.key==="Enter")&&!$("start").hidden&&document.activeElement.tagName!=="BUTTON"){ e.preventDefault(); start(); } return; }
+  if(e.key===" "||e.key==="Enter"||e.key==="ArrowRight"){ e.preventDefault(); advance(); } else if(e.key==="s"||e.key==="S") speak(WORDS[order[pos]][0]); else if(e.key==="ArrowLeft") $("back").click(); });
+</script>
+</body>
+</html>
